@@ -226,3 +226,19 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
   html { scroll-behavior: auto; }
   .btn, .book img { transition: none; }
 }
+
+/* rotating sample: one of the eight shows per page load */
+.spread[hidden] { display: none; }
+.page.square img { float: left; width: 42%; margin: 0.3rem 1.2rem 0.6rem 0; }
+.page.square::after { content: ""; display: block; clear: both; }
+.fix ol { margin-bottom: 1.4rem; }
+.fix-more { display: inline-block; color: var(--yellow); font: 800 1.05rem/1 var(--display); text-transform: uppercase; letter-spacing: 0.05em; text-underline-offset: 4px; padding: 0.8rem 0; min-height: 2.75rem; }
+
+/* popup: price and buttons right under the title */
+.pop-price { margin: -0.2rem 0 0.9rem; color: var(--muted); }
+.pop-price b { margin-right: 0.5rem; font: 800 1.7rem/1 var(--display); color: var(--ink); }
+.pop-text .pop-act { margin: 0 0 1.4rem; }
+@media (max-width: 40rem) {
+  .pop-cover { width: 7rem; }
+  .page.square img { float: none; width: 72%; margin: 1.2rem 0; }
+}

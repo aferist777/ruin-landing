@@ -1,6 +1,12 @@
 // How to Ruin Your Life — Responsibly: landing script.
 // Everything works without it (popups use :target, FAQ uses <details>); this only adds comforts.
 (function () {
+  // Show a different book's problem and fix on each page load (without a script, the first one shows).
+  var samples = document.querySelectorAll("[data-sample]");
+  if (samples.length > 1) {
+    var pick = Math.floor(Math.random() * samples.length);
+    samples.forEach(function (s, i) { s.hidden = i !== pick; });
+  }
 
   // Esc closes an open book popup and returns to the shelf.
   document.addEventListener("keydown", function (e) {
@@ -15,7 +21,7 @@
   window.addEventListener("hashchange", focusPop);
   focusPop();
 
-  // "Read the first half free" in a popup picks that book in the form.
+  // "Read 3 chapters free" in a popup picks that book in the form.
   var select = document.getElementById("f-book");
   document.querySelectorAll("[data-book]").forEach(function (a) {
     a.addEventListener("click", function () { if (select) select.value = a.getAttribute("data-book"); });

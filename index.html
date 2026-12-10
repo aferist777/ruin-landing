@@ -276,9 +276,9 @@
    <h2>Read the first 3 chapters free.</h2>
    <p>Pick a book and leave your email. We'll send you a link to its first three chapters, exactly as they are in the book, jokes and fixes included, plus one of its printable toolkits as a PDF to keep. If it helps, the rest is $9.99. If it doesn't, you've lost nothing but a few bad habits.</p>
   </div>
-  <form class="capture" id="capture" action="{{EMAIL_FORM_ACTION}}" method="post">
+  <form class="capture" id="capture" action="https://app.kit.com/forms/10314091/subscriptions" method="post">
    <label for="f-book">Book</label>
-   <select id="f-book" name="book">
+   <select id="f-book" name="fields[book]">
 <option value="01">Vol. 01: doomscrolling</option>
 <option value="02">Vol. 02: stress shopping</option>
 <option value="03">Vol. 03: buy-now-pay-later and debt</option>
@@ -289,7 +289,7 @@
 <option value="22">Vol. 22: cancelling plans and drifting from friends</option>
    </select>
    <label for="f-email">Email</label>
-   <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+   <input id="f-email" name="email_address" type="email" required autocomplete="email" placeholder="you@example.com">
    <button class="btn btn-ink" type="submit">Send me the 3 chapters</button>
    <p class="fine">One email with the link, then the occasional new book. Unsubscribe in one click. We never sell your address.</p>
    <p class="form-msg" id="form-msg" role="status"></p>

@@ -30,10 +30,24 @@
   // Until the mail service and the store are connected, say so instead of opening a broken link.
   var form = document.getElementById("capture");
   var msg = document.getElementById("form-msg");
-  if (form && form.getAttribute("action").indexOf("{{") === 0) {
+  // Send the signup to Kit in the background and answer on the page; if that fails, post the form normally.
+  if (form) {
     form.addEventListener("submit", function (e) {
+      if (!window.fetch) return;
       e.preventDefault();
-      msg.textContent = "Preview: the signup isn't connected yet, so nothing was sent.";
+      var btn = form.querySelector("button");
+      btn.disabled = true;
+      msg.textContent = "Sending...";
+      fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.status === "success") {
+            msg.textContent = "Done. Check your inbox and confirm your email; the chapters and the PDF come right after.";
+            form.reset();
+          } else { throw new Error("signup"); }
+        })
+        .catch(function () { form.submit(); })
+        .then(function () { btn.disabled = false; });
     });
   }
   document.querySelectorAll("[data-placeholder]").forEach(function (a) {

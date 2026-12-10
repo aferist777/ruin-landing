@@ -1,0 +1,3 @@
+# Test preview: keep it out of search until the real site launches
+User-agent: *
+Disallow: /

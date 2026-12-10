@@ -21,7 +21,7 @@
   window.addEventListener("hashchange", focusPop);
   focusPop();
 
-  // "Read 3 chapters free" in a popup picks that book in the form.
+  // "Read chapter 1 free" in a popup picks that book in the form.
   var select = document.getElementById("f-book");
   document.querySelectorAll("[data-book]").forEach(function (a) {
     a.addEventListener("click", function () { if (select) select.value = a.getAttribute("data-book"); });
@@ -42,7 +42,7 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (d && d.status === "success") {
-            msg.textContent = "Done. Check your inbox and confirm your email; the chapters and the PDF come right after.";
+            msg.textContent = "Done. Check your inbox and confirm your email; chapter 1 and the PDF come right after.";
             form.reset();
           } else { throw new Error("signup"); }
         })
